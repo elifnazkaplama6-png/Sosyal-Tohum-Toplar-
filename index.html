@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sosyal Tohum Topları</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Ana Renkler ve Fontlar */
+        :root {
+            --dark-green: #2d3e2d; /* Afişten koyu yeşil ton */
+            --earth-brown: #8c6d46; /* Afişten toprak tonu */
+            --leaf-green: #76a04d; /* Afişten yaprak yeşili tonu */
+            --text-color: #f0f0f0; /* Açık renk metin */
+            --box-bg-color: rgba(0, 0, 0, 0.4); /* Kutucuklar için hafif şeffaf arka plan */
+            --box-hover-bg-color: rgba(0, 0, 0, 0.6); /* Kutucuk hover arka plan */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* Arka plan görseli - Kendi afişindeki ana görseli buraya yükle */
+            background: url('arkaplan.png') no-repeat center center fixed; /* Buraya kendi afişinin ana görsel URL'sini yapıştır */
+            background-size: cover;
+        }
+
+        .overlay {
+            background: rgba(0, 0, 0, 0.4); /* Genel koyuluk ve şeffaflık */
+            min-height: 100vh;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+       h1 {
+         font-family: 'Roboto', sans-serif;
+         font-size: 4.5rem; /* Afişteki gibi büyük başlık */
+         margin: 0;
+         text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+         color: #fff;
+        }
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Sayaç Kutusu */
+        .counter-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 500px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .counter-box:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .counter-box p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        .counter-number {
+            font-family: 'Arial', serif;
+            font-size: 5rem; /* Afişteki gibi büyük sayı */
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Ana Izgara (Grid) */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        /* Ortak Kart Tasarımı */
+        .card {
+            background: var(--box-bg-color);
+            border-left: 5px solid var(--leaf-green); /* Afişteki dikey çizgiye benzer */
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            background: var(--box-hover-bg-color);
+            transform: translateY(-10px) scale(1.02);
+            border-left-color: #fff; /* Hover'da kenarlık rengi değişimi */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        .card h2 {
+            font-family: 'Arial', serif;
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 15px;
+        }
+
+        /* Amacımız Listesi */
+        .purpose-list { list-style: none; padding: 0; margin: 0; }
+        .purpose-list li {
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: var(--text-color);
+        }
+        .purpose-list li img { /* Afişteki ikonları buraya ekle */
+            width: 55px;
+            margin-right: 15px;
+            filter: grayscale(80%); /* Hafif soluk başlangıç */
+            transition: filter 0.3s;
+        }
+        .card:hover .purpose-list li img { filter: grayscale(0%); } /* Hover'da renklenir */
+
+        /* "Nasıl?" Şeması - Görselin Entegrasyonu */
+        .how-image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* Resmin en boy oranına göre ayarla */
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .how-image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Görselin tamamını gösterir */
+            transition: transform 0.5s ease-in-out;
+        }
+        .card:hover .how-image-container img {
+            transform: scale(1.05); /* Hover'da hafif büyür */
+        }
+        .how-description {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #ccc;
+            text-align: center;
+        }
+
+
+        /* Hep Birlikte Alanı - Görselin Entegrasyonu */
+        .together-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex-grow: 1; /* İçeriğin kart içinde esnemesini sağlar */
+        }
+        .together-image {
+            width: 100%; /* Afişteki gibi geniş */
+            max-width: 400px; /* Belirli bir genişlik sınırı */
+            height: auto;
+            margin-bottom: 25px;
+            filter: brightness(0.9) contrast(1.1); /* Hafif parlaklık/kontrast */
+            transition: filter 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        .card:hover .together-image {
+            filter: brightness(1) contrast(1.2) drop-shadow(0 0 10px rgba(255,255,255,0.3)); /* Hover'da daha canlı */
+            transform: scale(1.03);
+        }
+        .together-text {
+            font-family: 'Roboto', serif;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+        .join-button {
+            margin-top: auto; /* En alta hizalar */
+            background: var(--leaf-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px; /* Daha yuvarlak buton */
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .join-button:hover {
+            background: #64903d; /* Daha koyu yeşil */
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+        }
+
+
+        /* Mobil Düzenlemeler */
+        @media (max-width: 1024px) {
+            h1 { font-size: 3.5rem; }
+            .counter-number { font-size: 4rem; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .subtitle { font-size: 0.9rem; }
+            .counter-number { font-size: 3rem; }
+            .main-grid { grid-template-columns: 1fr; }
+            .card h2 { font-size: 1.8rem; }
+            .purpose-list li { font-size: 1rem; }
+            .together-text { font-size: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .counter-number { font-size: 2.5rem; }
+            .overlay { padding: 20px 15px; }
+            .card { padding: 20px; }
+            .purpose-list li img { width: 30px; height: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="header-section">
+        <h1>Sosyal Tohum Topları</h1>
+        <div class="subtitle">GÖRDÜĞÜNÜZ BU ALAN SOSYAL TOHUM TOPLARI PROJESİ İLE YEŞERDİ</div>
+    </div>
+
+    <div class="counter-box">
+        <p>Şu ana kadar ekilen sosyal tohum topu sayısı:</p>
+        <div class="counter-number" id="seedCounter">1.234.567</div>
+    </div>
+
+    <div class="main-grid">
+        <div class="card">
+            <h2>AMACIMIZ</h2>
+            <ul class="purpose-list">
+                <li><img src="birinci.png">Toprak kalitesini arttırmak.</li> <li><img src="ikinci.png" alt="Ağaç İkonu">Ağaçlandırmayı hızlandırmak.</li>
+                <li><img src="üçüncü.png" alt="Yangın İkonu">Yangına maruz kalan alanları hızla onarmak.</li>
+                <li><img src="dördüncü.png" alt="Ekosistem İkonu">Ekosistemi onarmak.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>NASIL?</h2>
+            <div class="how-image-container">
+                <img src="harçiçerik.png" alt="Tohum Topu Nasıl Yapılır Şeması"> </div>
+            <p class="how-description">Tohum topları, kil, kompost, biochar gibi bileşenlerin birleşimiyle hazırlanır.</p>
+        </div>
+
+        <div class="card">
+            <div class="together-content">
+                <h2>HEP BİRLİKTE</h2>
+                <img src="hepbirliktea.png" alt="İnsanlar Fidan Dikerken" class="together-image"> <p class="together-text">"Şenliklerde, okullarda, rekreasyonlarda..."</p>
+                <button class="join-button">Bize Katıl</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sayaç efekti
+    const seedCounter = document.getElementById('seedCounter');
+    let currentCount = 1234567; // Başlangıç değeri
+
+    // Sayıyı yavaş yavaş artırma fonksiyonu
+    function animateCounter() {
+        let targetCount = currentCount + Math.floor(Math.random() * 10) + 1; // Her defasında 1-10 arası artır
+        let duration = 3000; // 3 saniyede tamamlansın
+        let start = null;
+
+        function step(timestamp) {
+            if (!start) start = timestamp;
+            const progress = (timestamp - start) / duration;
+            const newCount = Math.min(targetCount, currentCount + Math.floor((targetCount - currentCount) * progress));
+
+            seedCounter.innerText = Math.floor(newCount).toLocaleString('tr-TR');
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                currentCount = targetCount;
+                setTimeout(animateCounter, Math.random() * 5000 + 5000); // 5-10 saniye sonra tekrar başla
+            }
+        }
+        requestAnimationFrame(step);
+    }
+
+    // İlk animasyonu başlat
+    animateCounter();
+
+    // Buton tıklama etkileşimi
+    document.querySelector('.join-button').addEventListener('click', () => {
+        alert('Teşekkürler! Yakında sizinle iletişime geçeceğiz.');
+        // Buraya gerçek bir form açma, iletişim sayfasına yönlendirme gibi aksiyonlar eklenebilir.
+    });
+</script>
+
+</body>
+</html>
